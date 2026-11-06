@@ -21,7 +21,14 @@ export const TaskSchema = TaskObject.superRefine((task, ctx) => {
   if (new Set(task.checks.map((check) => check.id)).size !== task.checks.length) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['checks'], message: 'Duplicate check ids within task' });
   }
-  if (utf8Bytes(canonical(task)) > 8192) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Canonical task exceeds 8192 UTF-8 bytes' });
+  let encoded: string;
+  try {
+    encoded = canonical(task);
+  } catch (error) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: error instanceof Error ? error.message : 'Expected a JSON value' });
+    return;
+  }
+  if (utf8Bytes(encoded) > 8192) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Canonical task exceeds 8192 UTF-8 bytes' });
 });
 export const SuiteSchema = z.object({ id: IdSchema, name: z.string().min(1), tasks: z.array(TaskSchema).min(1).max(100) }).strict()
   .superRefine((suite, ctx) => {
