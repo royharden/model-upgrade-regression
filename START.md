@@ -8,4 +8,6 @@ Exact-session export destination: `C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\m
 
 Accepted activation candidate: `7187bede596059f8cc071ee9708d4dd29714d70e` on work `model-upgrade-activation-001`. Phase B work: `model-upgrade-phase-b-001`. Short handoff: [PHASE-B-HANDOFF.md](PHASE-B-HANDOFF.md).
 
-Do not push. Do not open bolt-daily-research-agent. Eval, compare, a dev server, Deno, Supabase, and a browser stay outside this slice. Historical `BOLT-HANDOFF.md` stays as written.
+Do not push. Do not open bolt-daily-research-agent. The sentences above describe the 2026-11-06 phase B slice and stay as that slice's record.
+
+2026-11-12 conversion: the keyless compare journey is in scope from this inner repository. Follow the coordination root `C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\model-upgrade-regression\CURRENT.md`. Held-out eval, a dev server, Deno, Supabase, provider calls, and a browser stay out of this conversion. The in-memory store is session-scoped. The durable check is the Markdown report file, not a new database. Historical `BOLT-HANDOFF.md` stays as written.
