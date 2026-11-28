@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
-import { configured, makeClient } from '../../lib/supabase.ts';
+import { configured, makeClient, type PublicConfig } from '../../lib/supabase.ts';
 import { SupabaseStore, LiveError, type Budget } from '../../lib/store/supabase.ts';
 import { LiveDriver, type LiveProgress } from '../../lib/live-driver.ts';
 import { liveEstimate, verifiedModel } from '../../lib/live-estimate.ts';
@@ -20,6 +20,13 @@ import { RunProgress } from '../components/RunProgress.tsx';
 import type { ReviewRulingKind } from '../components/RulingButtons.tsx';
 
 const modelOptions = demoModels.models.filter((model) => model.provider !== 'mock');
+function livePublicConfig(): PublicConfig {
+  const env = import.meta.env;
+  return {
+    VITE_SUPABASE_URL: typeof env.VITE_SUPABASE_URL === 'string' ? env.VITE_SUPABASE_URL : undefined,
+    VITE_SUPABASE_ANON_KEY: typeof env.VITE_SUPABASE_ANON_KEY === 'string' ? env.VITE_SUPABASE_ANON_KEY : undefined,
+  };
+}
 function errorText(failure: unknown): string {
   const code = failure instanceof LiveError ? failure.code : 'live_request_failed';
   const help: Record<string, string> = {
@@ -39,7 +46,7 @@ export default function Live() {
   const [session, setSession] = useState<Session | null>(null), [authReady, setAuthReady] = useState(false), [authError, setAuthError] = useState('');
   const [recovery, setRecovery] = useState(() => new URLSearchParams(window.location.search).has('recovery'));
   useEffect(() => {
-    const liveClient = makeClient(import.meta.env);
+    const liveClient = makeClient(livePublicConfig());
     if (!liveClient) return;
     setClient(liveClient);
     let mounted = true, authEventSeen = false;
@@ -55,7 +62,7 @@ export default function Live() {
     }).catch(() => { if (mounted) { setAuthReady(true); setAuthError('Authentication service could not be reached.'); } });
     return () => { mounted = false; data.subscription.unsubscribe(); liveClient.auth.stopAutoRefresh(); };
   }, []);
-  if (!configured(import.meta.env)) return <section className="panel"><h2>Live setup required</h2><p>Set the public VITE_SUPABASE_URL (HTTPS project URL) and VITE_SUPABASE_ANON_KEY in the hosting environment, then reload. Never put provider or service-role secrets in frontend configuration.</p><p>Backend provisioning, auth settings, model verification and owner access grants remain pending. Demo works without these values.</p></section>;
+  if (!configured(livePublicConfig())) return <section className="panel"><h2>Live setup required</h2><p>Set the public VITE_SUPABASE_URL (HTTPS project URL) and VITE_SUPABASE_ANON_KEY in the hosting environment, then reload. Never put provider or service-role secrets in frontend configuration.</p><p>Backend provisioning, auth settings, model verification and owner access grants remain pending. Demo works without these values.</p></section>;
   if (!client) return <p>Preparing live connection…</p>;
   return <>{authError && <p role="alert">{authError}</p>}{recovery ? <Recovery client={client} ready={authReady && !!session} onDone={() => {
     setRecovery(false); window.history.replaceState(null, '', window.location.pathname);

@@ -109,7 +109,7 @@ export class SupabaseStore implements Store {
       if (run_id) query = query.eq('run_id', run_id);
       const { data, error } = await query;
       if (error || !data) throw databaseError();
-      rows.push(...data as Row[]);
+      rows.push(...data as unknown as Row[]);
       if (data.length < 1000) return rows;
     }
   }
