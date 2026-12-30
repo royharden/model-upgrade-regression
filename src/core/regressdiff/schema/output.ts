@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const JsonValueSchema: z.ZodType<import('../canonical.ts').JsonValue> = z.lazy(() =>
-  z.union([z.null(), z.boolean(), z.number().finite(), z.string(), z.array(JsonValueSchema), z.record(JsonValueSchema)]),
+  z.union([z.null(), z.boolean(), z.number().finite(), z.string(), z.array(JsonValueSchema), z.record(z.string(), JsonValueSchema)]),
 );
 export const ToolCallSchema = z.object({ name: z.string().min(1), args: JsonValueSchema }).strict();
 export const UsageSchema = z.object({

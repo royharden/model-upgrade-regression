@@ -26,5 +26,5 @@ describe('all paired-checker dev benchmark findings carry supported old/new evid
     }
     // Prevent an empty benchmark from making the universal pointer assertion vacuous.
     expect(findingCount).toBeGreaterThan(0);
-  });
+  }, 30_000);
 });

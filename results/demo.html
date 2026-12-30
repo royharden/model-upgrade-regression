@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy gate · Recorded run</title>
+<style>body{background:#f4f3ed;color:#162d34;font:18px/1.6 system-ui;margin:8vh auto;max-width:42rem;padding:1rem}small,code{font:600 .9rem monospace}h1{line-height:1.1;font-size:clamp(2rem,6vw,3.6rem)}details{border-top:2px solid;padding:1rem 0}summary{font-weight:700;cursor:pointer}strong{color:#00604c}details+details strong{color:#9d321c}a{color:inherit}meter{width:100%;height:2rem}</style>
+<small>POLICY RETRIEVAL / RECORDED DEMO</small><h1>What happens when the index loses two documents?</h1>
+<p>The full scan passed all eight requests. Expand each result to inspect the release decision.</p>
+<details open><summary>Complete index · <strong>PASS / exit 0</strong></summary><meter min="0" max="8" value="8">8/8</meter>
+<p>4 answers, 2 role denials and 2 unsupported questions passed. The index scored four eligible documents across eight queries.</p><a href="index.json">Inspect paired results</a></details>
+<details><summary>First document only · <strong>BLOCK / exit 1</strong></summary><meter min="0" max="8" value="5">5/8</meter>
+<p>Only the leave policy remained. Travel receipts failed for both roles, and a manager lost the bonus policy. All four refusals still passed.</p>
+<code>newFailures = ["h2", "m1", "m2"]</code><p><a href="truncated.json">Inspect paired results</a></p></details>
+<p>Reproduce with <code>npm run gate -- truncated</code>. Restore the full index and rerun before releasing.</p></html>

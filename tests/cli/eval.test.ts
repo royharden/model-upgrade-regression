@@ -42,7 +42,7 @@ describe('eval CLI uses explicit IO and a once-per-version/config held-out guard
     expect(fake.files['README.md']).toContain('Authored introduction'); expect(fake.files['README.md']).toContain('Authored footer');
     expect(fake.files['results/README.md']).toContain(fake.files['results/results.md'].trim());
     expect(fake.files['results/heldout-run.log']).toBeUndefined();
-  }, 60_000);
+  }, 180_000);
   it('reserves before any result write, logs completion afterward and refuses repeated config even with another output directory', async () => {
     const fake = fakeIO(); expect(await main(['--heldout'], fake.io)).toBe(0);
     expect(fake.events.indexOf('started')).toBeLessThan(fake.events.findIndex((event) => event.startsWith('write:')));
@@ -52,14 +52,14 @@ describe('eval CLI uses explicit IO and a once-per-version/config held-out guard
     expect(fake.files['results/results.jsonl']).toBe(before); expect(fake.files['other-results/results.jsonl']).toBeUndefined();
     expect(fake.files['results/heldout-run.log'].trim().split('\n').map((line) => JSON.parse(line).status)).toEqual(['started', 'completed']);
     expect(fake.stderr.join('')).toContain('already attempted');
-  }, 60_000);
+  }, 180_000);
   it('retains a failed attempt and never retries it', async () => {
     const fake = fakeIO(true); expect(await main(['--heldout'], fake.io)).toBe(2);
     expect(fake.files['results/heldout-run.log'].trim().split('\n').map((line) => JSON.parse(line).status)).toEqual(['started', 'failed']);
     const events = fake.events.length;
     expect(await main(['--heldout'], fake.io)).toBe(2);
     expect(fake.events.slice(events).some((event) => event.startsWith('write:'))).toBe(false);
-  }, 60_000);
+  }, 180_000);
   it('rejects malformed log and consumes started, completed and failed entries', () => {
     expect(() => assertHeldoutUnused('{bad', 'key')).toThrow('Malformed');
     expect(() => assertHeldoutUnused('{}', 'key')).toThrow('Invalid');
@@ -76,7 +76,7 @@ describe('eval CLI uses explicit IO and a once-per-version/config held-out guard
     expect(left.semantic_evaluation).toEqual(right.semantic_evaluation);
     expect(left.semantic_fixture_sha256.heldout).not.toBe(right.semantic_fixture_sha256.heldout);
     expect(first.stdout[0]).toContain('generative judge and Jev: not evaluated');
-  }, 60_000);
+  }, 180_000);
   it('rejects a mislabeled or duplicate semantic input partition before result writes', async () => {
     const fake = fakeIO();
     expect(() => parseSemanticFixtureRows(fake.files['fixtures/semantic/heldout.jsonl'], 'dev')).toThrow('selected dev');

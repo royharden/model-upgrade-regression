@@ -20,4 +20,4 @@ The canonical serialiser accepts finite, acyclic JSON values only. It rejects un
 
 Evidence views are defined once by `fieldView` in `evidence.ts`: text/thinking are their unescaped strings; tool arrays and usage are canonical JSON; scalar reason/latency are plain strings; absent measurements have the explicit `[unavailable]` view. Offsets are zero-based, half-open Unicode code points. `spanEvidence`, `matchEvidence` and `anchorEvidence` create spans or deletion/missing-content anchors. Anchors carry up to 20 code points before and after the anchor. The later pointer resolver must use these same functions and context convention.
 
-Authored tests cover every rule, both branches of independent ordering, duplicate calls, astral characters, integer-like JSON keys, original-trace hashes, nulls and zeros. They have not been executed in Dirty Mode.
+Authored tests cover every rule, both branches of independent ordering, duplicate calls, astral characters, integer-like JSON keys, original-trace hashes, nulls and zeros.

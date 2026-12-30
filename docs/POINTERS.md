@@ -18,4 +18,4 @@ A recorded provider error has **no normalised output**. Its pointer is a zero-wi
 
 Findings carry old/new pointers for all k samples. Their displayed diff picks a failing new sample when possible and its matching old sample; it applies jsdiff `diffWordsWithSpace` to those same canonical field views. Different evidence fields produce separate field diffs. Tool-only answers use tool fields; `tool_order` uses the provider-order `tool_calls_original` view. The report retains pointer hashes, quotes/contexts, original severity, ruling and support state.
 
-Authored vectors in `tests/core/regressdiff/pointers-resolver.test.ts` and `report-model-boundary.test.ts` cover these boundaries and demo findings at k=3/5. They have not run during Dirty Mode.
+Authored vectors in `tests/core/regressdiff/pointers-resolver.test.ts` and `report-model-boundary.test.ts` cover these boundaries and demo findings at k=3/5.

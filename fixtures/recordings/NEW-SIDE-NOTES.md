@@ -2,7 +2,7 @@
 
 Source/license: synthetic text and tool proposals authored for this project on 2026-10-24; MIT as in the repository LICENSE. There are 40 task definitions, five old and five new samples per task (200 lines per side). No provider was called, no tool was executed, and no benchmark injector produced these files. Old and new responses were authored in separate per-task response tables, then serialised as fixture source. Repeated exact answers and empty tool-only text are intentional. No authoring script is imported by runtime or benchmark code.
 
-These plants exercise the wiring and false-alarm discipline of author-built cases. They establish no real-world detection rate. All expected values below are authored expectations; tests have not been executed in Dirty Mode.
+These plants exercise the wiring and false-alarm discipline of author-built cases. They establish no real-world detection rate. All expected values below are authored expectations.
 
 All tasks have check id `main`. Unless stated otherwise, a row applies to samples **1–5** on both sides, with old/new pass counts either k/k or k/0 or 0/k as indicated. Thus its expected verdict is the same at k=1,3,5. Every change/control is named here.
 
