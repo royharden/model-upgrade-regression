@@ -6,7 +6,7 @@ import { JsonValueSchema, type NormalisedOutput } from '../schema/output.ts';
 
 export const TextFieldSchema = z.enum(['text', 'thinking']).default('text');
 export const BoundSchema = z.number().finite().nonnegative();
-export const JsonSchemaParam = z.union([z.boolean(), z.record(JsonValueSchema)]).superRefine((schema, ctx) => {
+export const JsonSchemaParam = z.union([z.boolean(), z.record(z.string(), JsonValueSchema)]).superRefine((schema, ctx) => {
   try { assertLocalRefs(schema); }
   catch (error) { ctx.addIssue({ code: z.ZodIssueCode.custom, message: error instanceof Error ? error.message : 'Unsupported schema' }); }
 });

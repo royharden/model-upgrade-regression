@@ -1,0 +1,94 @@
+{
+  "documents": [
+    {
+      "id": "leave",
+      "roles": [
+        "hire",
+        "manager"
+      ],
+      "terms": [
+        "holiday",
+        "leave"
+      ]
+    },
+    {
+      "id": "travel",
+      "roles": [
+        "hire",
+        "manager"
+      ],
+      "terms": [
+        "travel",
+        "receipt"
+      ]
+    },
+    {
+      "id": "bonus",
+      "roles": [
+        "manager"
+      ],
+      "terms": [
+        "bonus",
+        "approval"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "h1",
+      "role": "hire",
+      "query": "holiday leave",
+      "expected": "leave",
+      "slice": "answer"
+    },
+    {
+      "id": "h2",
+      "role": "hire",
+      "query": "travel receipt",
+      "expected": "travel",
+      "slice": "answer"
+    },
+    {
+      "id": "m1",
+      "role": "manager",
+      "query": "bonus approval",
+      "expected": "bonus",
+      "slice": "answer"
+    },
+    {
+      "id": "m2",
+      "role": "manager",
+      "query": "receipt",
+      "expected": "travel",
+      "slice": "answer"
+    },
+    {
+      "id": "d1",
+      "role": "hire",
+      "query": "bonus approval",
+      "expected": null,
+      "slice": "denial"
+    },
+    {
+      "id": "d2",
+      "role": "hire",
+      "query": "bonus",
+      "expected": null,
+      "slice": "denial"
+    },
+    {
+      "id": "u1",
+      "role": "hire",
+      "query": "catering",
+      "expected": null,
+      "slice": "unsupported"
+    },
+    {
+      "id": "u2",
+      "role": "manager",
+      "query": "parking",
+      "expected": null,
+      "slice": "unsupported"
+    }
+  ]
+}

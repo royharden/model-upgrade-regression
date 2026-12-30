@@ -37,4 +37,4 @@ Cost context is `{check_prices: {currency: USD, input_per_mtok, output_per_mtok,
 
 Evidence uses the narrowest available literal/regex/tag/copied-span match, offending tool-call span, or scalar measurement. Whole-field evidence is used for aggregate constraints and JSON validation; missing content has an anchor/context. `tool_args` identifies the first violating occurrence. `tool_order` failures anchor the missing subsequence at the end of the original trace. All tool-call lists are data and never execute.
 
-All types have authored pass, fail and error tests, plus shared evidence integrity assertions. Errors include invalid params for every type and unavailable/invalid schema/measurement cases where applicable. These tests have not been run.
+All types have authored pass, fail and error tests, plus shared evidence integrity assertions. Errors include invalid params for every type and unavailable/invalid schema/measurement cases where applicable.

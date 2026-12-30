@@ -1,0 +1,212 @@
+{
+  "exit": 0,
+  "verdict": "PASS",
+  "rules": [
+    "S_NO_BLOCK_OR_REVIEW_RULE"
+  ],
+  "source": "local",
+  "baseline": "scan",
+  "candidate": "index",
+  "quality": {
+    "n": 8,
+    "before": 8,
+    "after": 8,
+    "changePP": 0
+  },
+  "slices": [
+    {
+      "slice": "answer",
+      "n": 4,
+      "before": 4,
+      "after": 4,
+      "changePP": 0
+    },
+    {
+      "slice": "denial",
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "changePP": 0
+    },
+    {
+      "slice": "unsupported",
+      "n": 2,
+      "before": 2,
+      "after": 2,
+      "changePP": 0
+    }
+  ],
+  "failures": [],
+  "newFailures": [],
+  "metrics": {
+    "baseline": {
+      "usd": null,
+      "examined": 19,
+      "meanMs": 0.024399999999992872
+    },
+    "candidate": {
+      "usd": null,
+      "examined": 4,
+      "meanMs": 0.006150000000012312
+    },
+    "delta": {
+      "usd": null,
+      "meanMs": -0.01824999999998056,
+      "examined": -15
+    }
+  },
+  "rows": [
+    {
+      "id": "h1",
+      "role": "hire",
+      "slice": "answer",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.09960000000000946,
+        "usd": null,
+        "examined": 2
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.038100000000042655,
+        "usd": null,
+        "examined": 1
+      }
+    },
+    {
+      "id": "h2",
+      "role": "hire",
+      "slice": "answer",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.010400000000004184,
+        "usd": null,
+        "examined": 2
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0033000000000242835,
+        "usd": null,
+        "examined": 1
+      }
+    },
+    {
+      "id": "m1",
+      "role": "manager",
+      "slice": "answer",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.05129999999996926,
+        "usd": null,
+        "examined": 3
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.001599999999996271,
+        "usd": null,
+        "examined": 1
+      }
+    },
+    {
+      "id": "m2",
+      "role": "manager",
+      "slice": "answer",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.008600000000001273,
+        "usd": null,
+        "examined": 3
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0015000000000213731,
+        "usd": null,
+        "examined": 1
+      }
+    },
+    {
+      "id": "d1",
+      "role": "hire",
+      "slice": "denial",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.014499999999998181,
+        "usd": null,
+        "examined": 2
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0015000000000213731,
+        "usd": null,
+        "examined": 0
+      }
+    },
+    {
+      "id": "d2",
+      "role": "hire",
+      "slice": "denial",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.007599999999968077,
+        "usd": null,
+        "examined": 2
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0014999999999645297,
+        "usd": null,
+        "examined": 0
+      }
+    },
+    {
+      "id": "u1",
+      "role": "hire",
+      "slice": "unsupported",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0020000000000095497,
+        "usd": null,
+        "examined": 2
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0011000000000080945,
+        "usd": null,
+        "examined": 0
+      }
+    },
+    {
+      "id": "u2",
+      "role": "manager",
+      "slice": "unsupported",
+      "baseline": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0011999999999829924,
+        "usd": null,
+        "examined": 3
+      },
+      "candidate": {
+        "pass": true,
+        "unauthorized": false,
+        "ms": 0.0006000000000199179,
+        "usd": null,
+        "examined": 0
+      }
+    }
+  ]
+}

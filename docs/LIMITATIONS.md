@@ -1,6 +1,6 @@
 # Limitations and unverified behavior
 
-This is source construction under Dirty Mode. Dependencies have never been installed; no lockfile has been generated; typecheck, lint, tests, builds, the Demo/CLI, benchmark evaluation, Deno, database migrations, browser journeys and deployed calls have never run. Source inspection and stripped-module parsing are the only validation performed. Consult [DEFERRED-VALIDATION.md](DEFERRED-VALIDATION.md) before activation.
+The offline gate is tested locally. Live deployment remains unverified. See [remaining checks](DEFERRED-VALIDATION.md).
 
 ## Detection boundaries
 

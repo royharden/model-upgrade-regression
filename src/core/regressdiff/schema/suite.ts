@@ -7,10 +7,14 @@ import { compileJsonSchema, JsonSchemaParam } from '../checks/shared.ts';
 export const IdSchema = z.string().regex(/^[A-Za-z0-9._-]{1,64}$/);
 export const CategorySchema = z.enum(['format', 'constraint', 'tool_call', 'refusal', 'length', 'semantic']);
 export const CheckSchema = z.object({ id: IdSchema, type: z.enum(CHECK_TYPES as [CheckType, ...CheckType[]]), params: z.unknown() }).strict()
-  .superRefine((check, ctx) => {
+  .transform((check, ctx): CheckConfig => {
     const parsed = checks[check.type].params.safeParse(check.params);
-    if (!parsed.success) for (const issue of parsed.error.issues) ctx.addIssue({ ...issue, path: ['params', ...issue.path] });
-  }).transform((check): CheckConfig => ({ ...check, params: checks[check.type].params.parse(check.params) }));
+    if (parsed.success) return { ...check, params: parsed.data };
+    for (const issue of parsed.error.issues) {
+      ctx.addIssue({ code: 'custom', message: issue.message, path: ['params', ...issue.path] });
+    }
+    return z.NEVER;
+  });
 export const MessageSchema = z.object({ role: z.enum(['system', 'user', 'assistant']), content: z.string() }).strict();
 export const ToolSchema = z.object({ name: z.string().min(1), description: z.string(), input_schema: JsonSchemaParam }).strict();
 const TaskObject = z.object({

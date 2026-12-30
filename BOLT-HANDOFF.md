@@ -2,20 +2,20 @@
 
 ## Target and readiness
 
-- App root is this inner `model-upgrade-regression` repository, branch `main`; M6 source is constructed over accepted baseline `a162478`. The outer planning shell is not part of the imported app. The repo is local only, has no remote and has never been pushed. A later authorized GitHub import needs an owner-selected repository/revision.
+- Use the reviewed application revision. This optional hosting guide is separate from the offline gate.
 - Database path: **Bolt Database**, a fresh intended target. No existing connection or deployed project is known. Actual applied baseline: **Unknown**. Inspect migration history and schema before any later change; file presence is not application evidence.
 - Hosting: Bolt hosting intended; publication: prepare only. The future Bolt action in this handoff is **inspect and prepare only**.
-- Status: **source complete, provisioning pending; runtime unverified** through M6. Source and authored tests are not behavioural validation. Dirty Mode permits source/static construction only; no package install, lockfile generation, typecheck, lint, tests, build, app, browser, network, database, Docker or cloud operation has run for this project. M6 adds deterministic semantic baselines and review integration; generative judge and Jev remain disabled, unimplemented and not evaluated.
+- The offline build and CLI have run. Provisioning, browser verification and live operation remain pending.
 - Owner prerequisites: later GitHub access/import approval, the intended database/auth connection, provider accounts, verified model IDs/prices/billing bounds, an explicit deployment cap and per-user access grants, and server secret entry through settings.
 
 ## Build and connection
 
 | Item | Exact command or configuration |
 | --- | --- |
-| Runtime/package manager | Node 24 is the observed static-parser environment; Node 22+ supported tooling intended, npm; exact package versions in `package.json`. Runtime compatibility is unverified. Deno 2-compatible edge entry intended. |
-| Install/lockfile | After Dirty Mode closes: `npm install`, inspect/commit one `package-lock.json`, then `npm ci`. No lockfile exists yet; frozen install is blocked until it does. |
-| Dev/build/output | `npm run dev -- --port <claimed-port>` after agent-ports claim/check; `npm run build`; `dist/`. |
-| Type/lint/tests | `npm run typecheck`; `npm run lint`; `npm test`. All deferred. Parse-only evidence is recorded in `docs/DEFERRED-VALIDATION.md`; TSX inspection is not rendering or typechecking. |
+| Runtime | Node 24.22.1 and npm 11 for local checks. Deno edge compatibility needs separate verification. |
+| Install | `npm ci --ignore-scripts --no-audit` |
+| Build | `npm run build` produces `dist/`. |
+| Tests | See [offline checks](README.md) and [remaining checks](docs/DEFERRED-VALIDATION.md). |
 | Client/public env | `src/lib/supabase.ts`; `.env.example` contains blank `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. HTTPS URL required. No provider/service credentials belong in these values. |
 | Missing config | Explicit Live setup message and no client construction. Demo uses fixtures/MemoryStore and no live network module import; Live is lazy loaded separately. |
 | Private data transfer | Explicit Live warning and paid-start acknowledgement before prompts/tool schemas/model output are sent to providers and stored. Proposed tools are recorded only; never executed. |
@@ -82,11 +82,11 @@ Browser queue: tasks × sides × k, concurrency two, resume only absent stored s
 
 ## Acceptance and receipts
 
-All behavioural outcomes below are **pending/unexecuted**. Exact later commands and cases are in `docs/DEFERRED-VALIDATION.md`.
+Deployment checks remain pending.
 
 | Check | Expected evidence | Current outcome |
 | --- | --- | --- |
-| Install/types/lint/tests/build | One reviewed lockfile; all actual commands with exit codes. | Deferred |
+| Install/types/lint/tests/build | Local synthetic application checks | Passed locally |
 | Edge Deno and package closure | Deno check plus deployed bundle contains core and portable imports; real round trip. | Deferred |
 | Isolated migrations | All five ordered files, exact tables/guards/RPCs/grants/RLS verified against tracked baseline. | Deferred |
 | Auth/two-user RLS | No-user rejection; A/B private isolation, ownership, sample/run write denial, cap-only RPC. | Deferred |
@@ -96,7 +96,3 @@ All behavioural outcomes below are **pending/unexecuted**. Exact later commands 
 | Billing/check parity | Raw billing retained; unmodelled billing stays unknown liability; where canonical Usage cannot represent declared cache-write breakdown, usage becomes null and cost checks/stats abstain even if ledger can settle exact cost. | Deferred |
 | UI/demo/auth | No-network Demo; literal hostile text; explicit Live consent, two-request queue, resume, fresh retry, recovery/owner switch/report parity. | Deferred |
 | Cloud/publication | No cloud operation authorized by this document. | Not performed |
-
-## One prompt after a later authorized GitHub import
-
-> Read BOLT-HANDOFF.md and inspect the imported Model-Upgrade Regression Checker source at the owner-selected revision. The intended target is a fresh Bolt Database, but the actual baseline is Unknown. Compare the five ordered migrations, nine tables, nine RPCs, run-task function closure/import map, public environment names, server secret names and auth settings with the imported files. When read-only access is available, inspect existing migration history/schema and report drift without changing it. Source construction is complete through M6; provisioning and all runtime validation are pending. The deterministic semantic slot is source only; generative judge/Jev remain disabled and not evaluated. Prepare a concrete setup/validation plan and list remaining owner inputs, including verified provider IDs/prices/billing bounds, live-access grants and deployment cap. Preserve the app, its offline demo and any existing data. Do not create or change cloud resources, apply migrations, deploy functions, enter secrets, enable schedules, or publish. Report cross-directory edge packaging/auth/key compatibility gaps explicitly; do not describe source files, parser checks or unexecuted checks as deployed or working infrastructure.
